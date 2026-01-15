@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Pré-admission</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-container">
+
+        <!-- === SIDE gauche : FORM === -->
+        <section class="form-section">
+
+            <!-- Titre de form -->
+            <h2 class="section-title">
+                <span class="title-icon">
+                     <img src="images/icons8-stéthoscope-50.png" alt="stéthoscope">
+                </span>
+                Demande de pré-admission
+            </h2>
+            <hr>
+            <form id="demandeForm">
+
+                <p class="form-subtitle">
+                    Veuillez remplir ce formulaire
+                </p>
+                <!-- Nom & Prénom -->
+                <div class="row">
+
+                    <div class="form-group">
+                        <label for="nom">Nom</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <img src="images/icons8-client-30.png" alt="client">
+                            </span>
+                            <input type="text" id="nom" placeholder="Nom">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prenom">Prénom</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <img src="images/icons8-client-30.png" alt="client">
+                            </span>
+                            <input type="text" id="prenom" placeholder="Prénom">
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Tel & Email -->
+                <div class="row">
+
+                    <div class="form-group">
+                        <label for="tel">Tel</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <img src="images/icons8-téléphone-30.png" alt="tel">
+                            </span>
+                            <input type="text" id="tel" placeholder="Téléphone">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">
+                                <img src="images/icons8-nouveau-message-48.png" alt="email">
+                            </span>
+                            <input type="email" id="email" placeholder="Email">
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Motif -->
+                <div class="form-group">
+                    <label for="motif">Motif</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">
+                            <img src="images/icons8-point-d'interrogation-64.png" alt="?">
+                        </span>
+                        <input type="text" id="motif" placeholder="Entrer le motif consultation">
+                    </div>
+                </div>
+
+                <!-- Date souhaitée -->
+                <div class="form-group">
+                    <label for="date">Date souhaitée</label>
+                    <div class="input-wrapper">
+                        <input type="date" id="date">
+                    </div>
+                </div>
+
+                <!-- Heure souhaitée -->
+                <div class="form-group">
+                    <label for="heure">L'heure souhaitée</label>
+                    <div class="input-wrapper">
+                        <input type="time" id="heure">
+                    </div>
+                </div>
+
+                <!-- Submit button -->
+                <button type="submit" id="btnAjouter">
+                    Ajouter la demande
+                </button>
+
+            </form>
+        </section>
+
+        <!-- ===SIDE Droit : TABLE === -->
+        <section class="table-section">
+
+            <!-- Title of table -->
+            <h2 class="section-title">
+                <span class="title-icon">
+                    <img src="images/icons8-liste-50.png" alt="liste">
+                </span>
+                Liste des pré-inscriptions
+            </h2>
+            <hr>
+            <!-- Date affichée JS غادي يبدّل هاد span حسب currentDate-->
+            <p class="current-date">
+                Date : <span id="dateAffichee"></span>
+            </p>
+
+            <!-- TABLE -->
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Nom et prénom</th>
+                        <th>Tel</th>
+                        <th>Email</th>
+                        <th>Heure</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <!-- 
+                    tbody ديناميكي
+                    JS غادي يعمّر غير 5 lignes حسب pagination
+                -->
+                <tbody id="tableBody">
+                    <!-- lignes dynamiques -->
+                </tbody>
+
+            </table>
+
+            <!-- 
+                PAGINATION
+                ❌ الأرقام ماشي ثابتة
+                ✔️ JS غادي يعمّر هاد div حسب:
+                   - currentPage
+                   - PAGES_PER_DAY (4)
+                   - date actuelle
+            -->
+            <div class="pagination" id="pagination">
+                <!-- JS will generate pagination buttons here -->
+            </div>
+
+        </section>
+
+    </div>
+
+</body>
+</html>

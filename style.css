@@ -1,0 +1,43 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f3f3f3;
+    min-height: 100vh;
+}
+.page-container{
+    max-width: 95%;
+    margin: 30px auto;
+    background-color: #eaeaea;
+    border-radius: 15px;
+    padding: 100px; /*lketba bch7al ghadi dkhol depuis border*/
+}
+
+
+/* =========================
+   bach ndir page hda page
+========================= */
+
+.page-container {
+    display: flex;
+    gap: 25px;
+}
+
+/* LEFT : FORM */
+.form-section {
+    width: 45%;
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+/* RIGHT : TABLE */
+.table-section {
+    width: 55%;
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+}
