@@ -23,7 +23,7 @@ body{
 
 .page-container {
     display: flex;
-    gap: 25px;
+    gap: 25px
 }
 
 /* LEFT : FORM */
@@ -31,7 +31,7 @@ body{
     width: 45%;
     background-color: #ffffff;
     border-radius: 12px;
-    padding: 25px;
+    padding: 25px;      /*element kib3do 3la l itar b 25px*/
 }
 
 /* RIGHT : TABLE */
@@ -40,4 +40,225 @@ body{
     background-color: #ffffff;
     border-radius: 12px;
     padding: 25px;
+}
+/* =========================
+   TITLES & TEXT
+========================= */
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #2c2c2c;
+    margin-bottom: 10px;
+}
+
+.title-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #e6f4ef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Subtitle under title (veuillez....)*/
+.form-subtitle {
+    margin: 15px 0;
+    font-size: 14px;
+    color: #777;
+}
+
+/* HR */
+.form-section hr {
+    border: none;
+    height: 1px;
+    background-color: #ddd;
+    margin: 15px 0;
+}
+
+/* Current date (right side) ankhdemha f js*/
+.current-date {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 15px;
+}
+/* =========================
+   FORM STRUCTURE
+========================= */
+
+form {
+    margin-top: 10px;
+}
+
+.row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    width: 100%;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #444;
+}
+
+/* =========================
+   INPUTS + ICONS
+========================= */
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;         /*déjà drt relatif f input donc n9d nht fo9 mno icone b absolute*/
+    top: 50%;
+    left: 2px;
+    transform: translateY(-50%);    /*kayna valeur négative li anani ghada f tijah mo3akis howa mn lteht*/
+
+    width: 32px;
+    height: 32px;
+    background-color: #b4e7c9; 
+
+    border-radius: 8px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 10px 12px 10px 38px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    padding-left: 50px;
+}
+
+
+.input-wrapper input:focus {
+    outline: none;
+    border-color: #5cb89b;
+}
+/* =========================
+   BUTTON
+========================= */
+
+#btnAjouter {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background-color: #0f3d2e; /* أخضر غامق */
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease;     /*hadak l background li kitghiyer f hover kiyakhd temps diyal 0.3s*/
+}
+
+#btnAjouter:hover {
+    background-color: #145c43;
+}
+/* =========================
+   TABLE
+========================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+thead {
+    background-color: #d9f2e6;
+}
+
+thead th {
+    text-align: left;
+    padding: 10px;
+    color: #2c2c2c;
+    font-weight: 600;
+}
+
+tbody td {
+    padding: 10px;
+    border-bottom: 1px solid #e0e0e0;
+    color: #444;
+}
+
+/* hover row */
+tbody tr:hover {
+    background-color: #f6faf8;
+}
+/* =========================
+   ACTION BUTTON (DELETE)
+========================= */
+
+.action-btn {
+    background-color: #f70723;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.action-btn:hover {
+    background-color: #c0392b;
+}
+
+
+/* =========================
+   PAGINATION
+========================= */
+
+.pagination {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.pagination button,
+.pagination span {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* arrows */
+.pagination button {
+    background-color: #f0f0f0;
+    border: none;
+    color: #333;
+}
+
+/* page numbers */
+.pagination span {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    color: #333;
+}
+
+/* active page */
+.pagination span.active {
+    background-color: #6ecf97;
+    color: white;
+    border-color: #6ecf97;
 }

@@ -31,9 +31,9 @@
                         <label for="nom">Nom</label>
                         <div class="input-wrapper">
                             <span class="input-icon">
-                                <img src="images/icons8-client-30.png" alt="client">
+                                <img src="images/icons8-client-30.png" alt="client" >
                             </span>
-                            <input type="text" id="nom" placeholder="Nom">
+                            <input type="text" id="nom" placeholder="Nom" required>
                         </div>
                     </div>
 
@@ -41,9 +41,9 @@
                         <label for="prenom">Prénom</label>
                         <div class="input-wrapper">
                             <span class="input-icon">
-                                <img src="images/icons8-client-30.png" alt="client">
+                                <img src="images/icons8-client-30.png" alt="client" >
                             </span>
-                            <input type="text" id="prenom" placeholder="Prénom">
+                            <input type="text" id="prenom" placeholder="Prénom" required>
                         </div>
                     </div>
 
@@ -56,9 +56,9 @@
                         <label for="tel">Tel</label>
                         <div class="input-wrapper">
                             <span class="input-icon">
-                                <img src="images/icons8-téléphone-30.png" alt="tel">
+                                <img src="images/icons8-téléphone-30.png" alt="tel" width="30px">
                             </span>
-                            <input type="text" id="tel" placeholder="Téléphone">
+                            <input type="number" id="tel" placeholder="Téléphone" required>
                         </div>
                     </div>
 
@@ -66,9 +66,9 @@
                         <label for="email">Email</label>
                         <div class="input-wrapper">
                             <span class="input-icon">
-                                <img src="images/icons8-nouveau-message-48.png" alt="email">
+                                <img src="images/icons8-nouveau-message-48.png" alt="email" width="30px" >
                             </span>
-                            <input type="email" id="email" placeholder="Email">
+                            <input type="email" id="email" placeholder="Email" required>
                         </div>
                     </div>
 
@@ -79,9 +79,9 @@
                     <label for="motif">Motif</label>
                     <div class="input-wrapper">
                         <span class="input-icon">
-                            <img src="images/icons8-point-d'interrogation-64.png" alt="?">
+                            <img src="images/icons8-point-d'interrogation-64.png" alt="?" width="30px">
                         </span>
-                        <input type="text" id="motif" placeholder="Entrer le motif consultation">
+                        <input type="text" id="motif" placeholder="Entrer le motif consultation" required>
                     </div>
                 </div>
 
@@ -89,7 +89,7 @@
                 <div class="form-group">
                     <label for="date">Date souhaitée</label>
                     <div class="input-wrapper">
-                        <input type="date" id="date">
+                        <input type="date" id="date" required>
                     </div>
                 </div>
 
@@ -97,7 +97,7 @@
                 <div class="form-group">
                     <label for="heure">L'heure souhaitée</label>
                     <div class="input-wrapper">
-                        <input type="time" id="heure">
+                        <input type="time" id="heure" required>
                     </div>
                 </div>
 
@@ -158,11 +158,19 @@
             -->
             <div class="pagination" id="pagination">
                 <!-- JS will generate pagination buttons here -->
+                 <div class="pagination">
+                    <button>Précédent</button>
+                    <span class="active">1</span>
+                    <span>2</span>
+                    <span>3</span>
+                    <span>4</span>
+                    <button>Suivant</button>
+                </div>
+
             </div>
 
         </section>
 
     </div>
-
 </body>
 </html>
