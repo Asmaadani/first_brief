@@ -16,7 +16,6 @@ body{
     padding: 100px; /*lketba bch7al ghadi dkhol depuis border*/
 }
 
-
 /* =========================
    bach ndir page hda page
 ========================= */
@@ -261,4 +260,22 @@ tbody tr:hover {
     background-color: #6ecf97;
     color: white;
     border-color: #6ecf97;
+}
+
+.message {
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    display: none;
+}
+
+.message.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.message.error {
+    background-color: #f8d7da;
+    color: #721c24;
 }

@@ -2,12 +2,13 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pré-admission</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
     <div class="page-container">
-
         <!-- === SIDE gauche : FORM === -->
         <section class="form-section">
 
@@ -124,10 +125,10 @@
             <p class="current-date">
                 Date : <span id="dateAffichee"></span>
             </p>
+            <p id="message" class="message"></p>
 
             <!-- TABLE -->
             <table>
-
                 <thead>
                     <tr>
                         <th>Nom et prénom</th>
@@ -137,36 +138,14 @@
                         <th>Action</th>
                     </tr>
                 </thead>
-
-                <!-- 
-                    tbody ديناميكي
-                    JS غادي يعمّر غير 5 lignes حسب pagination
-                -->
                 <tbody id="tableBody">
-                    <!-- lignes dynamiques -->
+                    <!-- lignes dynamiques mn js -->
                 </tbody>
-
             </table>
 
-            <!-- 
-                PAGINATION
-                ❌ الأرقام ماشي ثابتة
-                ✔️ JS غادي يعمّر هاد div حسب:
-                   - currentPage
-                   - PAGES_PER_DAY (4)
-                   - date actuelle
-            -->
-            <div class="pagination" id="pagination">
-                <!-- JS will generate pagination buttons here -->
-                 <div class="pagination">
-                    <button>Précédent</button>
-                    <span class="active">1</span>
-                    <span>2</span>
-                    <span>3</span>
-                    <span>4</span>
-                    <button>Suivant</button>
-                </div>
-
+            <!-- PAGINATION -->
+            <div class="pagination">
+                <!-- pagination générée par JS -->
             </div>
 
         </section>
