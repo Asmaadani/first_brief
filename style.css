@@ -279,3 +279,56 @@ tbody tr:hover {
     background-color: #f8d7da;
     color: #721c24;
 }
+
+
+
+/* =========================
+   RESPONSIVE - MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    /* الصفحة تولّي column */
+    .page-container {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    /* كل section تاخذ العرض كامل */
+    .form-section,
+    .table-section {
+        width: 100%;
+    }
+
+    /* inputs ياخذو width كامل */
+    .row {
+        flex-direction: column;
+    }
+
+    .form-group {
+        width: 100%;
+    }
+
+    /* زر الإضافة */
+    #btnAjouter {
+        width: 100%;
+    }
+
+    /* table تصغر شوية */
+    table {
+        font-size: 13px;
+    }
+
+    /* pagination تتوسّط */
+    .pagination {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    /* background images تصغر */
+    .bg-img {
+        width: 120px;
+        opacity: 0.25;
+    }
+}
