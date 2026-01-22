@@ -10,14 +10,12 @@ const dateAffichee = document.getElementById("dateAffichee");
 // ===============================
 const demandesParPage = 5;   // nbrd de demande f page
 let pageActuelle = 1;        // page li hna fiha
-let dateCourante = "";      // date li khdamin 3liha
+let dateCourante = "";      //date li khdamin 3liha
 
 // Tableau
 let demandes = [];
 
-// ===============================
-// LOCAL STORAGE
-// ===============================
+// localstrorage
 const dataStockee = localStorage.getItem("demandes");
 
 if (dataStockee) {
@@ -28,12 +26,12 @@ function sauvegarderDemandes() {
     localStorage.setItem("demandes", JSON.stringify(demandes));
 }
 
-// afficher après refresh
 if (demandes.length > 0) {
     dateCourante = demandes[demandes.length - 1].date;
     pageActuelle = 1;
     afficherDemandesParDate(dateCourante);
 }
+
 
 // ===============================
 // SUBMIT DU FORMULAIRE
@@ -41,7 +39,7 @@ if (demandes.length > 0) {
 form.addEventListener("submit", function (e) {
     e.preventDefault(); // nhebsso refresh diyal form
 
-    // njibo 9iyam mn input
+    //njibo 9iyam mn input
     const nom = document.getElementById("nom").value;
     const prenom = document.getElementById("prenom").value;
     const tel = document.getElementById("tel").value;
@@ -60,43 +58,54 @@ form.addEventListener("submit", function (e) {
     }
 
     // n3mr variable demande b values li dkhlo
-    const demande = { nom, prenom, tel, email, motif, date, heure };
+    const demande = {
+        id: Date.now(), // ID UNIQUE
+        nom,
+        prenom,
+        tel,
+        email,
+        motif,
+        date,
+        heure
+    };
 
-    // nzid الطلب
+    // nzid kolchi f tableau
     demandes.push(demande);
-    sauvegarderDemandes();
 
     afficherMessage("Demande ajoutée avec succès", "success");
+    sauvegarderDemandes();
 
-    // n3yno date jdida w page lwla
+    //n3yno date jdida w page lwla
     dateCourante = date;
     pageActuelle = 1;
 
-    // نعرض الطلبات ديال داك النهار
+    //t afficha les demandes diyal dik date
     afficherDemandesParDate(dateCourante);
 
     // نفرغ الفورم
     form.reset();
 });
 
-// ===============================
-// DELETE (event delegation)
-// ===============================
+
+// =============================Delete==================
 tableBody.addEventListener("click", function (e) {
 
     if (e.target.classList.contains("delete-btn")) {
 
         const confirmDelete = confirm("Voulez-vous vraiment supprimer cette demande ?");
+
         if (!confirmDelete) return;
 
-        const index = e.target.dataset.index;
-        demandes.splice(index, 1);
+        const id = Number(e.target.dataset.id);
+
+        demandes = demandes.filter(d => d.id !== id);
         sauvegarderDemandes();
 
         afficherDemandesParDate(dateCourante);
         afficherMessage("Demande supprimée avec succès", "error");
     }
 });
+
 
 // ===============================
 // AFFICHAGE DES DEMANDES PAR DATE
@@ -116,9 +125,9 @@ function afficherDemandesParDate(dateSelectionnee) {
     // الطلبات اللي غادي يتعرضو فهاد الصفحة
     const demandesAPresenter = demandesDuJour.slice(debut, fin);
 
-    demandesAPresenter.forEach((demande, index) => {
+    demandesAPresenter.forEach((demande) => {
 
-        const tr = document.createElement("tr");
+        const tr = document.createElement("tr");      // نخلق rows فـ table
 
         tr.innerHTML = `
             <td>${demande.nom} ${demande.prenom}</td>
@@ -126,7 +135,7 @@ function afficherDemandesParDate(dateSelectionnee) {
             <td>${demande.email}</td>
             <td>${demande.heure}</td>
             <td>
-                <button class="action-btn delete-btn" data-index="${debut + index}">
+                <button class="action-btn delete-btn" data-id="${demande.id}">
                     Delete
                 </button>
             </td>
@@ -141,6 +150,7 @@ function afficherDemandesParDate(dateSelectionnee) {
     // نولد pagination
     genererPagination(demandesDuJour.length);
 }
+
 
 // ===============================
 // GÉNÉRATION DE LA PAGINATION
@@ -160,14 +170,19 @@ function genererPagination(totalDemandes) {
     btnPrev.onclick = () => {
 
         if (pageActuelle > 1) {
+            // ila mazal f nefs date kheli li nefs date w rj3 li l page précedente
             pageActuelle--;
+            afficherDemandesParDate(dateCourante);
         } else {
+            // ila kont f page 1 kanrj3 l akhir page f date li 9bl 
             dateCourante = jourPrecedent(dateCourante);
-            const demandesDuJour = demandes.filter(d => d.date === dateCourante);
-            pageActuelle = Math.ceil(demandesDuJour.length / demandesParPage) || 1;
-        }
 
-        afficherDemandesParDate(dateCourante);
+            const demandesDuJour = demandes.filter(d => d.date === dateCourante);
+            const totalPagesJour = Math.ceil(demandesDuJour.length / demandesParPage) || 1;
+
+            pageActuelle = totalPagesJour;  //page l7aliya hiya akhir whda f la date précedente
+            afficherDemandesParDate(dateCourante);  //bach n3awd n afficher tableau
+        }
     };
 
     pagination.appendChild(btnPrev);
@@ -196,17 +211,20 @@ function genererPagination(totalDemandes) {
     btnNext.onclick = () => {
 
         if (pageActuelle < totalPages) {
+            // مازال فـ نفس النهار
             pageActuelle++;
+            afficherDemandesParDate(dateCourante);
         } else {
+            // سالات الصفحات → نمشيو لنهار التالي
             dateCourante = jourSuivant(dateCourante);
             pageActuelle = 1;
+            afficherDemandesParDate(dateCourante);
         }
-
-        afficherDemandesParDate(dateCourante);
     };
 
     pagination.appendChild(btnNext);
 }
+
 
 // ===============================
 // DATE +1
@@ -225,6 +243,7 @@ function jourPrecedent(dateStr) {
     date.setDate(date.getDate() - 1);
     return date.toISOString().split("T")[0];
 }
+
 
 // ====================
 // message
