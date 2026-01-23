@@ -132,7 +132,7 @@ function afficherDemandesParDate(dateSelectionnee) {
         tr.innerHTML = `
             <td>${demande.nom} ${demande.prenom}</td>
             <td>${demande.tel}</td>
-            <td>${demande.email}</td>
+            <td>${demande.email}<br>${demande.motif}</td>
             <td>${demande.heure}</td>
             <td>
                 <button class="action-btn delete-btn" data-id="${demande.id}">
