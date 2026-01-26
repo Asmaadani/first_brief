@@ -16,16 +16,16 @@ let dateCourante = "";
 let demandes = [];
 
 // localstrorage
-const dataStockee = localStorage.getItem("demandes"); //localstorage 3amra bdekchi li mkhzen w getItem kat9ra data
-//dataStokee haza data 3la chkel string daba hik hakak kit9ra 
+const dataStockee = localStorage.getItem("demandes");               //localstorage 3amra bdekchi li mkhzen w getItem kat9ra data
+                                                                    //dataStokee haza data 3la chkel string daba hik hakak kit9ra 
 
 if (dataStockee) {
-    demandes = JSON.parse(dataStockee); //kat7ewel string l objet/array
+    demandes = JSON.parse(dataStockee);                             //kat7ewel string l objet/array
 }
 
 function sauvegarderDemandes() {
-    localStorage.setItem("demandes", JSON.stringify(demandes)); //kanakhd demandes li 3ndi f tableau kanredhom tani l string b JSON.stringify
-    // setItem kihewel string l localStorage
+    localStorage.setItem("demandes", JSON.stringify(demandes));     //kanakhd demandes li 3ndi f tableau kanredhom tani l string b JSON.stringify
+                                                                    // setItem kihewel string l localStorage
 }
 
 if (demandes.length > 0) {
@@ -178,8 +178,8 @@ function genererPagination(totalDemandes) {
             const demandesDuJour = demandes.filter(d => d.date === dateCourante);
             const totalPagesJour = Math.ceil(demandesDuJour.length / demandesParPage) || 1;
 
-            pageActuelle = totalPagesJour;           //page l7aliya hiya akhir whda f la date précedente
-            afficherDemandesParDate(dateCourante);  //bach n3awd n afficher tableau mli nmhi meno sur place machi hta ndir refresh
+            pageActuelle = totalPagesJour;                                               //page l7aliya hiya akhir whda f la date précedente
+            afficherDemandesParDate(dateCourante);                                      //bach n3awd n afficher tableau mli nmhi meno sur place machi hta ndir refresh
         }
     };
 
