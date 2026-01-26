@@ -13,7 +13,7 @@ body{
     margin: 30px auto;
     background-color: #eaeaea;
     border-radius: 15px;
-    padding: 100px; /*lketba bch7al ghadi dkhol depuis border*/
+    padding: 100px; 
 }
 
 /* =========================
@@ -30,7 +30,7 @@ body{
     width: 45%;
     background-color: #ffffff;
     border-radius: 12px;
-    padding: 25px;      /*element kib3do 3la l itar b 25px*/
+    padding: 25px;      
 }
 
 /* RIGHT : TABLE */
@@ -64,22 +64,14 @@ body{
     justify-content: center;
 }
 
-/* Subtitle under title (veuillez....)*/
+/*sous titre (veuillez...)*/
 .form-subtitle {
     margin: 15px 0;
     font-size: 14px;
     color: #777;
 }
 
-/* HR */
-.form-section hr {
-    border: none;
-    height: 1px;
-    background-color: #ddd;
-    margin: 15px 0;
-}
-
-/* Current date (right side) ankhdemha f js*/
+/* Current date*/
 .current-date {
     font-size: 14px;
     color: #555;
@@ -119,21 +111,17 @@ form {
 }
 
 .input-icon {
-    position: absolute;         /*déjà drt relatif f input donc n9d nht fo9 mno icone b absolute*/
+    position: absolute;    
     top: 50%;
     left: 2px;
-    transform: translateY(-50%);    /*kayna valeur négative li anani ghada f tijah mo3akis howa mn lteht*/
+    transform: translateY(-50%);  
 
     width: 32px;
     height: 32px;
     background-color: #b4e7c9; 
 
     border-radius: 8px; 
-    display: flex;
-    align-items: center;
-    justify-content: center;
 
-    color: white;
 }
 
 .input-wrapper input {
@@ -150,6 +138,8 @@ form {
     outline: none;
     border-color: #5cb89b;
 }
+
+
 /* =========================
    BUTTON
 ========================= */
@@ -158,14 +148,14 @@ form {
     width: 100%;
     margin-top: 20px;
     padding: 12px;
-    background-color: #0f3d2e; /* أخضر غامق */
+    background-color: #0f3d2e; 
     color: #ffffff;
     border: none;
     border-radius: 8px;
     font-size: 15px;
     font-weight: 500;
     cursor: pointer;
-    transition: background-color 0.3s ease;     /*hadak l background li kitghiyer f hover kiyakhd temps diyal 0.3s*/
+    transition: background-color 0.3s ease; 
 }
 
 #btnAjouter:hover {
@@ -283,24 +273,21 @@ tbody tr:hover {
 
 
 /* =========================
-   RESPONSIVE - MOBILE
+   RESPONSIVE - MOBILE 
 ========================= */
 
 @media (max-width: 768px) {
 
-    /* الصفحة تولّي column */
     .page-container {
         flex-direction: column;
         padding: 10px;
     }
 
-    /* كل section تاخذ العرض كامل */
     .form-section,
     .table-section {
         width: 100%;
     }
 
-    /* inputs ياخذو width كامل */
     .row {
         flex-direction: column;
     }
@@ -309,27 +296,19 @@ tbody tr:hover {
         width: 100%;
     }
 
-    /* زر الإضافة */
     #btnAjouter {
         width: 100%;
     }
 
-    /* table تصغر شوية */
     table {
         font-size: 13px;
     }
 
-    /* pagination تتوسّط */
     .pagination {
         justify-content: center;
         flex-wrap: wrap;
         gap: 6px;
     }
 
-    /* background images تصغر */
-    .bg-img {
-        width: 120px;
-        opacity: 0.25;
-    }
 }
 

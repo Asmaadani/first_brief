@@ -8,22 +8,24 @@ const dateAffichee = document.getElementById("dateAffichee");
 // ===============================
 // VARIABLES DE PAGINATION
 // ===============================
-const demandesParPage = 5;   // nbrd de demande f page
-let pageActuelle = 1;        // page li hna fiha
-let dateCourante = "";      //date li khdamin 3liha
+const demandesParPage = 5;   
+let pageActuelle = 1;       
+let dateCourante = "";     
 
 // Tableau
 let demandes = [];
 
 // localstrorage
-const dataStockee = localStorage.getItem("demandes");
+const dataStockee = localStorage.getItem("demandes"); //localstorage 3amra bdekchi li mkhzen w getItem kat9ra data
+//dataStokee haza data 3la chkel string daba hik hakak kit9ra 
 
 if (dataStockee) {
-    demandes = JSON.parse(dataStockee);
+    demandes = JSON.parse(dataStockee); //kat7ewel string l objet/array
 }
 
 function sauvegarderDemandes() {
-    localStorage.setItem("demandes", JSON.stringify(demandes));
+    localStorage.setItem("demandes", JSON.stringify(demandes)); //kanakhd demandes li 3ndi f tableau kanredhom tani l string b JSON.stringify
+    // setItem kihewel string l localStorage
 }
 
 if (demandes.length > 0) {
@@ -37,9 +39,9 @@ if (demandes.length > 0) {
 // SUBMIT DU FORMULAIRE
 // ===============================
 form.addEventListener("submit", function (e) {
-    e.preventDefault(); // nhebsso refresh diyal form
+    e.preventDefault(); 
 
-    //njibo 9iyam mn input
+    
     const nom = document.getElementById("nom").value;
     const prenom = document.getElementById("prenom").value;
     const tel = document.getElementById("tel").value;
@@ -48,18 +50,18 @@ form.addEventListener("submit", function (e) {
     const date = document.getElementById("date").value;
     const heure = document.getElementById("heure").value;
 
-    // نفلتر الطلبات ديال نفس النهار
+    
     const demandesDuJour = demandes.filter(d => d.date === date);
 
-    // ما نفوتوش 20 مريض فنهار واحد
+   
     if (demandesDuJour.length >= 20) {
         alert("Nombre maximum de patients atteint pour cette date");
         return;
     }
 
-    // n3mr variable demande b values li dkhlo
+    
     const demande = {
-        id: Date.now(), // ID UNIQUE
+        id: Date.now(), 
         nom,
         prenom,
         tel,
@@ -69,20 +71,20 @@ form.addEventListener("submit", function (e) {
         heure
     };
 
-    // nzid kolchi f tableau
+    
     demandes.push(demande);
 
     afficherMessage("Demande ajoutée avec succès", "success");
     sauvegarderDemandes();
 
-    //n3yno date jdida w page lwla
+    //ndir date jdida w trj3 l page 1
     dateCourante = date;
     pageActuelle = 1;
 
     //t afficha les demandes diyal dik date
     afficherDemandesParDate(dateCourante);
 
-    // نفرغ الفورم
+    
     form.reset();
 });
 
@@ -112,27 +114,26 @@ tableBody.addEventListener("click", function (e) {
 // ===============================
 function afficherDemandesParDate(dateSelectionnee) {
 
-    // نفرغ table قبل ما نعاود نعمرها
+    
     tableBody.innerHTML = "";
 
-    // نجيب غير الطلبات ديال داك النهار
     const demandesDuJour = demandes.filter(d => d.date === dateSelectionnee);
 
-    // حساب البداية و النهاية ديال pagination
+    
     const debut = (pageActuelle - 1) * demandesParPage;
     const fin = debut + demandesParPage;
 
-    // الطلبات اللي غادي يتعرضو فهاد الصفحة
+    
     const demandesAPresenter = demandesDuJour.slice(debut, fin);
 
     demandesAPresenter.forEach((demande) => {
 
-        const tr = document.createElement("tr");      // نخلق rows فـ table
+        const tr = document.createElement("tr");     
 
         tr.innerHTML = `
             <td>${demande.nom} ${demande.prenom}</td>
             <td>${demande.tel}</td>
-            <td>${demande.email}</td>
+            <td>${demande.email}<br>${demande.motif}</td>
             <td>${demande.heure}</td>
             <td>
                 <button class="action-btn delete-btn" data-id="${demande.id}">
@@ -144,10 +145,9 @@ function afficherDemandesParDate(dateSelectionnee) {
         tableBody.appendChild(tr);
     });
 
-    // نعرض التاريخ اللي خدام عليه
     dateAffichee.textContent = dateSelectionnee;
 
-    // نولد pagination
+    
     genererPagination(demandesDuJour.length);
 }
 
@@ -160,7 +160,6 @@ function genererPagination(totalDemandes) {
     const pagination = document.querySelector(".pagination");
     pagination.innerHTML = "";
 
-    // عدد الصفحات
     const totalPages = Math.ceil(totalDemandes / demandesParPage);
 
     // ===== Bouton Précédent =====
@@ -170,7 +169,6 @@ function genererPagination(totalDemandes) {
     btnPrev.onclick = () => {
 
         if (pageActuelle > 1) {
-            // ila mazal f nefs date kheli li nefs date w rj3 li l page précedente
             pageActuelle--;
             afficherDemandesParDate(dateCourante);
         } else {
@@ -180,8 +178,8 @@ function genererPagination(totalDemandes) {
             const demandesDuJour = demandes.filter(d => d.date === dateCourante);
             const totalPagesJour = Math.ceil(demandesDuJour.length / demandesParPage) || 1;
 
-            pageActuelle = totalPagesJour;  //page l7aliya hiya akhir whda f la date précedente
-            afficherDemandesParDate(dateCourante);  //bach n3awd n afficher tableau
+            pageActuelle = totalPagesJour;           //page l7aliya hiya akhir whda f la date précedente
+            afficherDemandesParDate(dateCourante);  //bach n3awd n afficher tableau mli nmhi meno sur place machi hta ndir refresh
         }
     };
 
@@ -211,11 +209,9 @@ function genererPagination(totalDemandes) {
     btnNext.onclick = () => {
 
         if (pageActuelle < totalPages) {
-            // مازال فـ نفس النهار
             pageActuelle++;
             afficherDemandesParDate(dateCourante);
         } else {
-            // سالات الصفحات → نمشيو لنهار التالي
             dateCourante = jourSuivant(dateCourante);
             pageActuelle = 1;
             afficherDemandesParDate(dateCourante);
@@ -227,7 +223,7 @@ function genererPagination(totalDemandes) {
 
 
 // ===============================
-// DATE +1
+// DATE +
 // ===============================
 function jourSuivant(dateStr) {
     const date = new Date(dateStr);
@@ -236,7 +232,7 @@ function jourSuivant(dateStr) {
 }
 
 // ===============================
-// DATE -1
+// DATE -
 // ===============================
 function jourPrecedent(dateStr) {
     const date = new Date(dateStr);

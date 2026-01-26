@@ -9,10 +9,10 @@
 </head>
 <body>
     <div class="page-container">
-        <!-- === SIDE gauche : FORM === -->
+        <!--SIDE 1 : FORM-->
         <section class="form-section">
 
-            <!-- Titre de form -->
+            <!--Son Titre -->
             <h2 class="section-title">
                 <span class="title-icon">
                      <img src="images/icons8-stéthoscope-50.png" alt="stéthoscope">
@@ -59,7 +59,7 @@
                             <span class="input-icon">
                                 <img src="images/icons8-téléphone-30.png" alt="tel" width="30px">
                             </span>
-                            <input type="number" id="tel" placeholder="Téléphone" required>
+                            <input type="tel" id="tel" placeholder="Téléphone" required>
                         </div>
                     </div>
 
@@ -110,7 +110,7 @@
             </form>
         </section>
 
-        <!-- ===SIDE Droit : TABLE === -->
+        <!--SIDE 2 : TABLE -->
         <section class="table-section">
 
             <!-- Title of table -->
@@ -118,22 +118,22 @@
                 <span class="title-icon">
                     <img src="images/icons8-liste-50.png" alt="liste">
                 </span>
-                Liste des pré-inscriptions
+                Liste des pré-admission
             </h2>
             <hr>
-            <!-- Date affichée JS غادي يبدّل هاد span حسب currentDate-->
+            <!-- Date -->
             <p class="current-date">
                 Date : <span id="dateAffichee"></span>
             </p>
             <p id="message" class="message"></p>
 
-            <!-- TABLE -->
+            <!-- TABLEAU -->
             <table>
                 <thead>
                     <tr>
                         <th>Nom et prénom</th>
                         <th>Tel</th>
-                        <th>Email</th>
+                        <th>Email & motif</th>
                         <th>Heure</th>
                         <th>Action</th>
                     </tr>
